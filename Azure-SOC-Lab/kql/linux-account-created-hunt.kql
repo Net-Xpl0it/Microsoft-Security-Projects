@@ -1,0 +1,9 @@
+// Linux local account created: hunting version used to build the rule.
+// Same logic with a one day window and a single machine.
+Syslog
+| where TimeGenerated >= ago(1d)
+| where Computer == "linux-machine"
+| where ProcessName has "useradd"
+| where SyslogMessage has "new user"
+| parse SyslogMessage with "new user: name=" NewUser ", UID=" Rest
+| project TimeGenerated, Computer, NewUser

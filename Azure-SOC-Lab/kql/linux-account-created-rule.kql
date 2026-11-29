@@ -1,0 +1,8 @@
+// Linux local account created (useradd)
+// Custom detection, runs every hour with a 1 hour lookback.
+// useradd writes "new user: name=<name>, UID=<uid>, ..." to the authpriv facility.
+Syslog
+| where ProcessName has "useradd"
+| where SyslogMessage has "new user"
+| parse SyslogMessage with "new user: name=" NewUser ", UID=" Rest
+| project TimeGenerated, Computer, NewUser
