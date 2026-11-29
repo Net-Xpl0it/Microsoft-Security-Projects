@@ -8,6 +8,7 @@ Rules that run on their own and raise alerts, built from the hunting queries in 
 | Fileless attack chain | Microsoft Defender custom detection | Continuous (near real time) | High | T1059.001, T1218.005, T1547.001 | [fileless-chain-rule.md](fileless-chain-rule.md) |
 | Local account created (ghost account) | Microsoft Defender custom detection | Continuous (near real time) | Medium | T1136.001 | [ghost-account-rule.md](ghost-account-rule.md) |
 | SSH brute force: repeated invalid-user attempts | Microsoft Defender custom detection (scheduled) | Every hour, 1 hour lookback | Medium | T1110 | [ssh-brute-force-rule.md](ssh-brute-force-rule.md) |
+| Linux local account created: useradd | Microsoft Defender custom detection (scheduled) | Every hour, 1 hour lookback | Medium | T1136.001 | [linux-account-created-rule.md](linux-account-created-rule.md) |
 
 Not yet a rule: accounts that are created and deleted within seconds. That hunting query is in [events/ghost-account](../events/ghost-account/). The rule below alerts on the account creation itself.
 
@@ -91,3 +92,12 @@ A scheduled custom detection rule in the Microsoft Defender portal, running on t
 - **Validation:** on creation the rule ran once over 30 days of data and raised one Medium alert with 12 attempts. A fresh test on 27 Nov 2026 (5 attempts typed by hand from Win-1) raised a new alert generated at 12:00:59 UTC, no later than about 11 minutes after the last attempt. The test did not record whether that run was the hourly schedule or a manual Run.
 
 Full write-up: [ssh-brute-force-rule.md](ssh-brute-force-rule.md)
+
+## Linux Local Account Created
+
+A scheduled custom detection rule in the Microsoft Defender portal, running on the `Syslog` table of the Sentinel workspace. It alerts when `useradd` creates a new local account on a Linux host (MITRE T1136.001, Persistence).
+
+- **Query:** [kql/linux-account-created-rule.kql](../kql/linux-account-created-rule.kql)
+- **Hunt used to validate it:** [kql/linux-account-created-hunt.kql](../kql/linux-account-created-hunt.kql)
+
+Full write-up: [linux-account-created-rule.md](linux-account-created-rule.md)
