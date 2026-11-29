@@ -99,5 +99,6 @@ A scheduled custom detection rule in the Microsoft Defender portal, running on t
 
 - **Query:** [kql/linux-account-created-rule.kql](../kql/linux-account-created-rule.kql)
 - **Hunt used to validate it:** [kql/linux-account-created-hunt.kql](../kql/linux-account-created-hunt.kql)
+- **Validation:** on creation the rule ran once over 30 days of data and alerted on the 28 Nov test. A fresh test on 29 Nov 2026 at 09:28:51 UTC moved the alert's Last activity to 14:58 IST. The delay was not measured.
 
 Full write-up: [linux-account-created-rule.md](linux-account-created-rule.md)
