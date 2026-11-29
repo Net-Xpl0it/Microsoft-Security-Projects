@@ -39,6 +39,7 @@ Individual project by Jayasurya D K.
 | Ghost account | Atomic Red Team | [events/ghost-account](events/ghost-account/) |
 | Fileless attack chain | Atomic Red Team | [detections/fileless-chain-rule.md](detections/fileless-chain-rule.md) (hunt and rule in one write-up) |
 | SSH brute force | Manual SSH attempts from Win-1 | [detections/ssh-brute-force-rule.md](detections/ssh-brute-force-rule.md) (hunt and rule in one write-up) |
+| Linux local account created | Atomic Red Team T1136.001 test 1 (useradd) on linux-machine | [detections/linux-account-created-rule.md](detections/linux-account-created-rule.md) |
 
 ## Detections
 | Detection | Platform | Severity |
@@ -47,3 +48,4 @@ Individual project by Jayasurya D K.
 | [Fileless attack chain](detections/fileless-chain-rule.md) | Defender custom detection (near real time) | High |
 | [Local account created (ghost account)](detections/ghost-account-rule.md) | Defender custom detection (near real time) | Medium |
 | [SSH brute force: repeated invalid-user attempts](detections/ssh-brute-force-rule.md) | Defender custom detection (scheduled, every hour) | Medium |
+| [Linux local account created](detections/linux-account-created-rule.md) | Defender custom detection (scheduled, every hour) | Medium |
