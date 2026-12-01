@@ -14,7 +14,7 @@ Individual project by Jayasurya D K.
 | Component | Role |
 |-----------|------|
 | Windows Server VMs (Win-1, Win-2) | Target hosts. Produce Windows Security Events |
-| linux-machine (Debian) | Second host. Produces Linux Syslog |
+| linux-machine (Ubuntu 24.04) | Second host. Produces Linux Syslog |
 | Log Analytics workspace | Stores the collected logs |
 | Microsoft Sentinel | SIEM on top of the workspace: queries, incidents, analytics rules |
 | Microsoft Defender portal | Hosts the custom detection rules (near real time and scheduled) that run on the workspace |
@@ -22,7 +22,7 @@ Individual project by Jayasurya D K.
 | Data Collection Rules (DCR) | Define which logs the agent collects and where they go |
 | Azure NAT Gateway | Gives the VMs outbound internet connectivity |
 | Hydra | Attack tool used for the brute-force simulation |
-| Atomic Red Team | Attack emulation framework used for the ghost account and fileless attack simulations |
+| Atomic Red Team | Attack emulation framework used for the ghost account, fileless attack and Linux account simulations |
 
 ## Where to look
 - [Architecture and design](architecture/README.md)

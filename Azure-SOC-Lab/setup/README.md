@@ -16,7 +16,7 @@ Steps to rebuild this lab from scratch.
 
 ## 3. Virtual machines
 5. Deploy a Windows Server VM. This is the brute-force target.
-6. Deploy `linux-machine`, a Debian VM. This is the Hydra attack source and a second log source.
+6. Deploy `linux-machine`, an Ubuntu 24.04 VM. This is the Hydra attack source and a second log source.
 7. Give each VM a system-assigned managed identity (required for the Azure Monitor Agent to authenticate to the workspace). This was a real failure point: logs silently stopped arriving until the missing identity was added; see `troubleshooting.md`.
 
 ![VM list with managed identity enabled](images/03-vm-list.png)

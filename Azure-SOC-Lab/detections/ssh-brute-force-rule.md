@@ -4,7 +4,7 @@ A custom detection that alerts when one source makes five or more invalid-user S
 
 | Field | Value |
 |---|---|
-| Log source | Syslog from linux-machine (Debian), collected by Azure Monitor Agent |
+| Log source | Syslog from linux-machine (Ubuntu 24.04), collected by Azure Monitor Agent |
 | Technique | T1110 Brute Force (Credential Access) |
 | Severity | Medium |
 | Frequency | Every hour |
@@ -40,7 +40,7 @@ Query files: [rule](../kql/ssh-brute-force-rule.kql), [hunting version](../kql/s
 - When the rule was created it ran once over 30 days of data and produced an alert with 12 attempts. Its first activity shows the edge of that 30 day window, so it is not a fresh detection.
 - Fresh test: five invalid-user SSH attempts were typed by hand from Win-1 against linux-machine using a non-existent account.
 - The hunting query placed the five attempts in the 11:40 to 11:50 UTC bin. The time check taken after the last attempt was 11:49:56 UTC.
-- The rule produced a new alert with five attempts, generated at 12:00:59 UTC, no later than about 11 minutes after the last attempt. Five is exactly the threshold.
+- The rule produced a new alert with five attempts, generated at 12:00:59 UTC, about 12 minutes after the last logged attempt (11:48:54 UTC). Five is exactly the threshold.
 - The alert's first and last activity (11:00:53 to 12:00:53 UTC) are the one hour window the rule scanned, not the time of the attempts.
 - This test did not record whether that run was the hourly schedule or a manual Run.
 - Portal screenshots show IST (UTC+5:30), so 17:30:59 IST is 12:00:59 UTC.

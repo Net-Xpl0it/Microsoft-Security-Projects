@@ -23,7 +23,6 @@ The hunt query returned 40 rows for the five-minute window:
 
 ![Hunt result showing the attack chain on Win-1](images/fileless-1-hunt-chain.png)
 
-The `mshta` row that opened a file from the Startup folder, expanded.
 
 
 

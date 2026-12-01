@@ -89,7 +89,7 @@ A scheduled custom detection rule in the Microsoft Defender portal, running on t
 - **MITRE ATT&CK:** T1110
 - **Query:** [kql/ssh-brute-force-rule.kql](../kql/ssh-brute-force-rule.kql)
 - **Hunt used to validate it:** [kql/ssh-brute-force-hunt.kql](../kql/ssh-brute-force-hunt.kql)
-- **Validation:** on creation the rule ran once over 30 days of data and raised one Medium alert with 12 attempts. A fresh test on 27 Nov 2026 (5 attempts typed by hand from Win-1) raised a new alert generated at 12:00:59 UTC, no later than about 11 minutes after the last attempt. The test did not record whether that run was the hourly schedule or a manual Run.
+- **Validation:** on creation the rule ran once over 30 days of data and raised one Medium alert with 12 attempts. A fresh test on 27 Nov 2026 (5 attempts typed by hand from Win-1) raised a new alert generated at 12:00:59 UTC, about 12 minutes after the last logged attempt. The test did not record whether that run was the hourly schedule or a manual Run.
 
 Full write-up: [ssh-brute-force-rule.md](ssh-brute-force-rule.md)
 
