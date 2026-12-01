@@ -40,3 +40,14 @@ Heartbeat
 | where TimeGenerated >= ago(2h)
 | summarize LastSeen = max(TimeGenerated) by Computer
 ```
+
+## Cron activity missing from the Syslog table
+
+### Symptom
+During Atomic Red Team T1053.003 test 1 on linux-machine (a crontab entry was added), the crontab edit and cron job lines did not appear in the `Syslog` table.
+
+### Cause
+The Linux data collection rule collects only the `auth` and `authpriv` facilities. Cron writes its own lines under the `cron` facility, so they never reach the workspace. Only the PAM session lines that cron opens arrive, under `authpriv`.
+
+### Outcome
+Not fixed yet. A persistence attempt through cron would not be visible in Sentinel with the current rule. The possible fix is adding the `cron` facility to the Linux DCR, and testing it again with the same Atomic test.
