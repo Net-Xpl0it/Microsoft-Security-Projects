@@ -18,7 +18,7 @@ A Scheduled query rule in Microsoft Sentinel, built from the hunting query
 in [events/rdp-bruteforce](../events/rdp-bruteforce/) and turned into a
 live, recurring detection rather than a one-off query.
 
-![Rule configuration](images/01-rule-config.png)
+![Rule configuration](images/rdp-1-rule-config.png)
 
 ### Configuration
 - **Severity:** Medium
@@ -42,11 +42,11 @@ The rule was tested against real Hydra traffic generated in this lab, not
 just reviewed on paper. Raw `SecurityEvent` rows confirmed the failed
 logons landed correctly before the rule was checked:
 
-![Raw evidence](images/03-raw-evidence.png)
+![Raw evidence](images/rdp-3-raw-evidence.png)
 
 The rule picked this up and created incidents in Microsoft Sentinel:
 
-![Incident fired](images/02-incident-fired.png)
+![Incident fired](images/rdp-2-incident-fired.png)
 
 ### Note
 The rule was run against three separate manual Hydra test runs, producing
