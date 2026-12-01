@@ -39,7 +39,7 @@ Individual project by Jayasurya D K.
 | Ghost account | Atomic Red Team | [events/ghost-account](events/ghost-account/) |
 | Fileless attack chain | Atomic Red Team | [detections/fileless-chain-rule.md](detections/fileless-chain-rule.md) |
 | SSH brute force | Manual SSH attempts from Win-1 | [detections/ssh-brute-force-rule.md](detections/ssh-brute-force-rule.md) |
-| Linux local account created | Atomic Red Team T1136.001 test 1 (useradd) on linux-machine | [detections/linux-account-created-rule.md](detections/linux-account-created-rule.md) |
+| Linux local account created | Atomic Red Team T1136.001 test 1 (useradd) on linux-machine | [events/linux-account/README.md](events/linux-account/README.md) (rule: [detections/linux-account-created-rule.md](detections/linux-account-created-rule.md)) |
 
 ## Detections
 | Detection | Platform | Severity |
