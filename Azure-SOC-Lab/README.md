@@ -38,8 +38,8 @@ Individual project by Jayasurya D K.
 | RDP brute force | Hydra | [events/rdp-bruteforce](events/rdp-bruteforce/) |
 | Ghost account | Atomic Red Team | [events/ghost-account](events/ghost-account/) |
 | Fileless attack chain | Atomic Red Team | [detections/fileless-chain-rule.md](detections/fileless-chain-rule.md) |
-| SSH brute force | Manual SSH attempts from Win-1 | [detections/ssh-brute-force-rule.md](detections/ssh-brute-force-rule.md) |
-| Linux local account created | Atomic Red Team T1136.001 test 1 (useradd) on linux-machine | [events/linux-account/README.md](events/linux-account/README.md) (rule: [detections/linux-account-created-rule.md](detections/linux-account-created-rule.md)) |
+| SSH brute force | Manual SSH attempts from Win-1 | [events/ssh-bruteforce](events/ssh-bruteforce/) |
+| Linux local account created | Atomic Red Team T1136.001 test 1 (useradd) on linux-machine | [events/linux-account](events/linux-account/) |
 
 ## Detections
 | Detection | Platform | Severity |
