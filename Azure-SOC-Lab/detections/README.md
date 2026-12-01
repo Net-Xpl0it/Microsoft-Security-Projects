@@ -102,3 +102,18 @@ A scheduled custom detection rule in the Microsoft Defender portal, running on t
 - **Validation:** on creation the rule ran once over 30 days of data and alerted on the 28 Nov test. A fresh test on 29 Nov 2026 at 09:28:51 UTC moved the alert's Last activity to 14:58 IST. The delay was not measured.
 
 Full write-up: [linux-account-created-rule.md](linux-account-created-rule.md)
+
+## Coverage by MITRE ATT&CK
+
+What the five rules cover, and what they do not. "Tested on" means the attack simulation that was run against that host.
+
+| Tactic | Technique | Windows (tested on Win-1 and Win-2) | Linux (tested on linux-machine) |
+|---|---|---|---|
+| Credential Access | T1110 Brute Force | RDP brute force (`SecurityEvent`, EventID 4625) | SSH brute force (`Syslog`, sshd invalid-user lines) |
+| Execution | T1059.001 PowerShell | Fileless attack chain | Not covered |
+| Defense Evasion | T1218.005 Mshta | Fileless attack chain | Not covered |
+| Persistence | T1547.001 Run keys and Startup folder | Fileless attack chain | Not covered |
+| Persistence | T1136.001 Local account | Ghost account (account created and deleted) | Linux local account created (`useradd`) |
+| Persistence | T1053.003 Cron | Not applicable | Not covered: the `cron` facility is not collected, see [troubleshooting](../troubleshooting.md) |
+
+Gaps worth closing next: cron persistence on Linux (needs the `cron` facility added to the data collection rule), and anything on the identity side, which is the subject of the next lab.
